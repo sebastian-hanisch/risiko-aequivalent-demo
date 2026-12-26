@@ -311,7 +311,7 @@ st.caption(
     "(ρ = 0,5 GE) und der Erwartungswert verschieden wählen, und ist unabhängig von der Skala. Der Kapazitätsfall liegt mit 1,85 weit oben: ein Beispiel mit kleinem Vorsprung."
 )
 fz = _frozen()
-st.markdown("**Wie viele Kipppunkte kann ein Problem haben?** Vorgerechnet (tools/rae_make_frozen.py, data/rae_frozen.json): je 40 000 Zufallsprobleme, ρ-Gitter 500 Punkte von 0,5 bis 100 000 GE (Gitterbefund, kein Beweis).")
+st.markdown("**Wie viele Kipppunkte kann ein Problem haben?** Vorgerechnet (tools/rae_make_frozen.py, data/rae_frozen.json): je 40 000 Zufallsprobleme, ρ-Gitter 500 Punkte von 0,5 bis 100 000 GE (Gitterbefund; gegen eine sichere Alternative ist „höchstens ein Wechsel“ zusätzlich bewiesen, siehe „Mathematische Formulierung“).")
 if fz is None:
     st.warning("Die vorgerechnete Datei data/rae_frozen.json fehlt.")
 else:
@@ -403,21 +403,6 @@ with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
-**Lesehilfe.** Gegeben sind zwei Alternativen mit Auszahlungen in Geldeinheiten (GE) in $m$ Zuständen mit den Wahrscheinlichkeiten $p_i$; gesucht sind das Sicherheitsäquivalent jeder Alternative, die Wahl bei Risikotoleranz $\rho$ und die Risikotoleranz $\rho^*$, bei der die Wahl kippt.
-
-| Symbol | Bedeutung |
-|---|---|
-| $x_i$, $y_i$ | Auszahlung von Alternative A bzw. B im Zustand $i$ (GE, Gewinn positiv) |
-| $p_i$ | Wahrscheinlichkeit des Zustands $i$, Summe 1 |
-| $\rho$ | Risikotoleranz in GE (konstante absolute Risikoaversion $1/\rho$) |
-| $u$ | Nutzenfunktion $u(x) = 1 - e^{-x/\rho}$ |
-| $\mathrm{S\ddot{A}}$ | Sicherheitsäquivalent: der sichere Betrag mit demselben Nutzen wie die Lotterie |
-| $\mu$, $\sigma^2$ | Erwartungswert und Varianz der Auszahlung |
-| Spanne | größte minus kleinste Auszahlung beider Alternativen |
-| Vorsprung | Erwartungswert der riskanten minus Wert der sicheren Alternative |
-| $\rho^*$ | Kipp-Risikotoleranz: Wert von $\rho$, bei dem beide Alternativen gleich gut sind |
-| $w$, $\gamma$ | Anfangsvermögen und Exponent des Potenznutzens |
-
 **Nutzen und Sicherheitsäquivalent.**
 
 $$u(x) = 1 - e^{-x/\rho}, \qquad \mathrm{S\ddot{A}}(X) = -\rho \ln \sum_i p_i\, e^{-x_i/\rho}$$
@@ -426,7 +411,7 @@ $$u(x) = 1 - e^{-x/\rho}, \qquad \mathrm{S\ddot{A}}(X) = -\rho \ln \sum_i p_i\, 
 
 $$\mathrm{S\ddot{A}}(X) \approx \mu - \frac{\sigma^2}{2\rho}$$
 
-**Wahl und Kipppunkt.** A wird gewählt, wenn $\mathrm{S\ddot{A}}(X) > \mathrm{S\ddot{A}}(Y)$. Bei einer sicheren Alternative $k$ wächst $\mathrm{S\ddot{A}}(X)$ in allen gezählten Problemen mit $\rho$ von der kleinsten Auszahlung bis zum Erwartungswert (ein Beweis steht hier nicht); $\rho^*$ löst
+**Wahl und Kipppunkt.** A wird gewählt, wenn $\mathrm{S\ddot{A}}(X) > \mathrm{S\ddot{A}}(Y)$. Bei einer sicheren Alternative $k$ und nicht konstantem $X$ wächst $\mathrm{S\ddot{A}}(X)$ streng mit $\rho$, von der kleinsten Auszahlung bis zum Erwartungswert (mit $t = 1/\rho$ ist $\ln E[e^{-tX}]$ konvex in $t$ und bei $t = 0$ null, also wächst $\ln E[e^{-tX}]/t = -\mathrm{S\ddot{A}}$ mit $t$); $\rho^*$ löst
 
 $$\mathrm{S\ddot{A}}(X;\rho^*) = k$$
 
@@ -446,8 +431,8 @@ $$u(v) = \frac{v^{1-\gamma}}{1-\gamma} \quad (\gamma \ne 1), \qquad u(v) = \ln v
 
 Das Sicherheitsäquivalent der Zuwächse ist $u^{-1}\!\left(\sum_i p_i\, u(w + x_i)\right) - w$ und wächst mit $w$. Das Modell ist vollständig für zwei Alternativen mit endlich vielen Zuständen; nicht enthalten sind stetige Verteilungen, mehrere Perioden und ein Risikomaß ohne Nutzenfunktion (siehe die Grenzen oben).
 
-**Quellen und ihre Stufe.** Eigenschaften der Exponentialfunktion (Delta-Eigenschaft, Additivität über unabhängige Risiken, Normalformel): arXiv 1809.00817, als Zweitquelle gelesen. Näherung nach Pratt und die Aussage „risikoaverser heißt größere Prämie für jedes Risiko“:
-Gollier, Hammitt und Treich 2013, S. 129 und 139, als Zweitquelle gelesen; Pratt 1964 und Arrow 1965 im Original nicht gelesen. Alle Zahlen dieser Seite sind eigene Rechnung in diesem Modell. Alles hier ist Lehrbuchwissen; die Demo macht es mit Zähleinheit und Zahl vorführbar.
+**Quellen.** Alexander und Chen, arXiv:1809.00817, Abschnitt 3.4: Eigenschaften der Exponentialfunktion (Sicherheitsäquivalent unabhängig vom Anfangsvermögen, additiv über unabhängige Risiken, Normalformel). Smith, Decision Analysis 1(2), 2004, Gleichung 1:
+die Näherung $\mu - \sigma^2/(2\rho)$ nach Pratt. Gollier, Hammitt und Treich 2013 (Arbeitspapier TSE-444): Nach Pratt zahlt der risikoaversere Entscheider mehr, um ein Risiko loszuwerden. Pratt 1964 und Arrow 1965 sind nicht selbst gelesen. Alle Zahlen dieser Seite sind eigene Rechnung in diesem Modell. Alles hier ist Lehrbuchwissen; die Demo macht es mit Zähleinheit und Zahl vorführbar.
         """
     )
 
